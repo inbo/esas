@@ -74,7 +74,7 @@ Calculate_Detection_P_Ship_Based_Surveys <- function(esas_table_2_analyse,
     distance_model_list_HR[[i]] <-
       Distance::ds(
         DISTANCE %>% dplyr::filter(.data$SpeciesCode == Species2model),
-        cutpoints = c(0, .05, .1, .2, .3),
+        cutpoints = c(0, 0.05, 0.1, 0.2, 0.3),
         truncation = 0.3,
         key = "hr",
         adjustment = NULL,
@@ -84,7 +84,7 @@ Calculate_Detection_P_Ship_Based_Surveys <- function(esas_table_2_analyse,
     distance_model_list_HN[[i]] <-
       Distance::ds(
         DISTANCE %>% dplyr::filter(.data$SpeciesCode == Species2model),
-        cutpoints = c(0, .05, .1, .2, .3),
+        cutpoints = c(0, 0.05, 0.1, 0.2, 0.3),
         truncation = 0.3,
         key = "hn",
         adjustment = NULL,
