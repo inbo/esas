@@ -68,7 +68,7 @@ Calculate_Detection_P_Ship_Based_Surveys <- function(esas_table_2_analyse,
   distance_model_list_HR <- vector("list", length(species_2_analyse))
   distance_model_list_HN <- vector("list", length(species_2_analyse))
 
-  for (i in c(1:length(species_2_analyse))) {
+  for (i in c(seq_along(species_2_analyse))) {
     Species2model <- species_2_analyse[i]
 
     distance_model_list_HR[[i]] <-
@@ -103,7 +103,7 @@ Calculate_Detection_P_Ship_Based_Surveys <- function(esas_table_2_analyse,
   )
   probabilities$Species <- species_2_analyse
 
-  for (i in c(1:length(species_2_analyse))) {
+  for (i in c(seq_along(species_2_analyse))) {
     probabilities[i, 2] <-
       summary(distance_model_list_HR[[i]])$ds$average.p
     probabilities[i, 3] <-
